@@ -32,7 +32,10 @@ struct WalletCard: View {
                     Text(EthereumAddress.short(wallet.displayAddress))
                         .toluMono(11)
                         .foregroundStyle(Tolu.Palette.mute)
-                    MonoLabel("slot 0x\(wallet.keyObjectID)", size: 8.5, tracking: 1.2)
+                    HStack(spacing: 8) {
+                        MonoLabel("slot 0x\(wallet.keyObjectID)", size: 8.5, tracking: 1.2)
+                        backupBadge
+                    }
                 }
 
                 Spacer(minLength: 8)
@@ -45,6 +48,19 @@ struct WalletCard: View {
             .toluCard(radius: Tolu.Radius.card, fill: Tolu.Palette.ink3)
         }
         .buttonStyle(PressableCardStyle())
+    }
+
+    /// Wallets nothing can bring back say so here, before anyone sends to them.
+    @ViewBuilder
+    private var backupBadge: some View {
+        switch wallet.backup {
+        case .noBackup:
+            MonoLabel("no backup", size: 8.5, color: Tolu.Palette.amber, tracking: 1.2)
+        case nil:
+            MonoLabel("backup unknown", size: 8.5, color: Tolu.Palette.amber, tracking: 1.2)
+        case .seedPhrase, .imported:
+            EmptyView()
+        }
     }
 }
 

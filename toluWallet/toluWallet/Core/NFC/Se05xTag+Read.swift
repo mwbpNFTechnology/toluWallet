@@ -2,9 +2,9 @@
 //  Se05xTag+Read.swift
 //  toluWallet
 //
-//  Read operations the wallet needs: the chip's unique id and a key's public
-//  point. Trimmed from toluTag's read extension. Both go through `execute`, so
-//  they work inside a password session.
+//  Read operations the wallet needs: the chip's unique id, a key's public
+//  point and where the key came from. Trimmed from toluTag's read extension.
+//  All go through `execute`, so they work inside a session.
 //
 
 import Foundation
@@ -42,5 +42,19 @@ extension Se05xTag {
             i += 1
         }
         throw foundPoint ? Se05xError.notSecp256k1 : Se05xError.noKey
+    }
+
+    /// The Origin attribute of an object: 0x01 written onto the tag, 0x02
+    /// generated inside it, 0x03 provisioned by NXP. It sits 5 bytes from the
+    /// end of the attributes (origin, then a 4-byte version), as toluTag reads it.
+    func readOrigin(objectId: [UInt8]) async throws -> UInt8 {
+        let response = try await execute(cla: Se05x.cla, ins: Se05x.insRead,
+                                         p1: Se05x.p1Default, p2: Se05x.p2Attributes,
+                                         data: Tlv.encode(Se05x.tag1, objectId),
+                                         operation: "read attributes")
+        guard let attributes = Tlv.findValue(response, tag: Se05x.tag3), attributes.count >= 19 else {
+            throw Se05xError.apdu("read attributes", 0, 0)
+        }
+        return attributes[attributes.count - 5]
     }
 }

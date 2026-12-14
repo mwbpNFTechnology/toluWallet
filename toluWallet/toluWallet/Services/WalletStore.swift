@@ -104,6 +104,16 @@ final class WalletStore {
         wallets = list
     }
 
+    /// Records what can bring a saved wallet back, keeping its place in the list.
+    func setBackup(_ backup: WalletBackup, for id: WalletRecord.ID) throws {
+        guard isUnlocked else { throw WalletStoreError.locked }
+        var list = wallets
+        guard let index = list.firstIndex(where: { $0.id == id }) else { return }
+        list[index].backup = backup
+        try write(try JSONEncoder().encode(list), to: account)
+        wallets = list
+    }
+
     /// Removes a wallet from this phone. The key stays on the tag.
     func remove(_ id: WalletRecord.ID) throws {
         guard isUnlocked else { throw WalletStoreError.locked }

@@ -48,6 +48,8 @@ final class CreateWalletViewModel {
     var keyObjectIdText: String
     var phoneKeyObjectIdText: String
     var origin: KeyOrigin = .tag
+    /// For a key made inside the tag: the user switched on "I understand there's no backup".
+    var acknowledgesNoBackup = false
     var setupError: String?
 
     // Run
@@ -120,7 +122,7 @@ final class CreateWalletViewModel {
 
     var canContinue: Bool {
         !trimmedLabel.isEmpty && keyObjectIdText.count == 8 && phoneKeyObjectIdText.count == 8
-            && !slotsCollide && !usesReservedSlot
+            && !slotsCollide && !usesReservedSlot && (origin != .tag || acknowledgesNoBackup)
     }
 
     var actionTitle: String {
@@ -248,7 +250,7 @@ final class CreateWalletViewModel {
             publicKey: "0x" + Hex.string(installed.publicKey),
             address: address,
             cardUniqueId: CardUid.normalize(installed.cardUniqueId),
-            backup: origin.backup,
+            backup: origin.backup ?? installed.backup,
             createdAt: .now
         )
         try store.add(record)

@@ -39,6 +39,7 @@ struct ReceiveSheet: View {
                     }
 
                     addressCard
+                    backupNotice
                 }
                 .padding(.horizontal, Tolu.Spacing.screen)
                 .padding(.bottom, 16)
@@ -70,6 +71,25 @@ struct ReceiveSheet: View {
             guard copied else { return }
             try? await Task.sleep(for: .seconds(1.4))
             copied = false
+        }
+    }
+
+    /// Before anyone sends to a wallet that nothing can bring back.
+    @ViewBuilder
+    private var backupNotice: some View {
+        switch wallet.backup {
+        case .noBackup:
+            NoticeCard(
+                systemImage: "exclamationmark.triangle",
+                text: "This wallet has no backup. If the tag or this iPhone is lost, or this iPhone is erased or replaced, whatever it holds is gone. For larger amounts, use a wallet with a seed phrase."
+            )
+        case nil:
+            NoticeCard(
+                systemImage: "questionmark.circle",
+                text: "This wallet's backup is unknown. Check it on the tag (wallet ▸ on the tag) before receiving larger amounts."
+            )
+        case .seedPhrase, .imported:
+            EmptyView()
         }
     }
 

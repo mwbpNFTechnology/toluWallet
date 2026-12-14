@@ -38,7 +38,10 @@ struct WalletSlotCard: View {
                 DetailRow(label: "wrong passwords", value: "\(limit), then locked", valueColor: Tolu.Palette.amber)
             }
             if let backup = wallet.backup {
-                DetailRow(label: "backup", value: backup.summary)
+                DetailRow(label: "backup", value: backup.summary,
+                          valueColor: backup == .noBackup ? Tolu.Palette.amber : Tolu.Palette.mute)
+            } else {
+                DetailRow(label: "backup", value: "unknown", valueColor: Tolu.Palette.amber)
             }
             if let card = wallet.cardUniqueId {
                 DetailRow(label: "card id", value: EthereumAddress.short(card))

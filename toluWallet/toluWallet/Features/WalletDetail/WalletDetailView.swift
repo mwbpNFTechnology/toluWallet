@@ -20,7 +20,8 @@ struct WalletDetailView: View {
     @State private var confirmRemove = false
     @State private var errorText: String?
 
-    private var wallet: WalletRecord { portfolio.wallet }
+    /// The saved copy, so a backup check shows here at once.
+    private var wallet: WalletRecord { store.wallet(id: portfolio.wallet.id) ?? portfolio.wallet }
 
     var body: some View {
         ZStack {
@@ -67,6 +68,9 @@ struct WalletDetailView: View {
                         SectionHeader(title: "on the tag")
                             .padding(.top, 6)
                         WalletSlotCard(wallet: wallet)
+                        if wallet.backup == nil {
+                            BackupCheckCard(wallet: wallet)
+                        }
                     }
                     .padding(.horizontal, Tolu.Spacing.screen)
                     .padding(.top, 14)

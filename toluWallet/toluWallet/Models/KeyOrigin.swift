@@ -28,7 +28,7 @@ enum KeyOrigin: CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .tag:
-            "the tag generates the key and it never leaves. no backup exists, and only this iphone can sign with it — lose the tag or this phone and the wallet is gone."
+            "the tag generates the key and it never leaves. no backup exists, and only this iphone can sign with it — lose the tag or this phone and the wallet is gone. a new iphone can't use it, even one restored from a backup."
         case .seedPhrase:
             "12 words made from a random number generated inside the tag's secure element, mixed with this phone's own. you write them down, then their key goes onto the tag. the words restore the wallet anywhere."
         case .existing:

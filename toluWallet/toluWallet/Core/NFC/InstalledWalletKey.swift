@@ -12,4 +12,7 @@ struct InstalledWalletKey {
     /// bound to this iPhone.
     let publicKey: [UInt8]
     let cardUniqueId: String?
+    /// For a key that was already on the tag: what its Origin attribute says
+    /// about a backup. `nil` when it wasn't read.
+    var backup: WalletBackup? = nil
 }

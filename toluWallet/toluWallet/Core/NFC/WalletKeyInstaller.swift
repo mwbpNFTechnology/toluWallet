@@ -60,6 +60,9 @@ enum WalletKeyInstaller {
         let uniqueId = try? await tag.readUniqueId()
         try await tag.openECKeySession(authObjectId: phoneKeyObjectId, signer: signer)
         let point = try await tag.readPublicKeyPoint(objectId: keyObjectId)
-        return InstalledWalletKey(publicKey: point, cardUniqueId: uniqueId)
+        // Made inside the tag or written onto it: the wallet list warns on the first.
+        let origin = try? await tag.readOrigin(objectId: keyObjectId)
+        return InstalledWalletKey(publicKey: point, cardUniqueId: uniqueId,
+                                  backup: origin.flatMap(WalletBackup.init(tagOrigin:)))
     }
 }

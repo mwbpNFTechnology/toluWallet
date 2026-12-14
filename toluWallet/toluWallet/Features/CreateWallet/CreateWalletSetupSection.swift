@@ -76,8 +76,15 @@ struct CreateWalletSetupSection: View {
         case .tag:
             NoticeCard(
                 systemImage: "exclamationmark.triangle",
-                text: "The key is generated inside the tag and can't be exported or backed up, and only this iPhone can sign with it. If the tag is lost, or this iPhone is lost or erased, whatever this wallet holds is gone."
+                text: "The key is generated inside the tag and can't be exported or backed up, and only this iPhone can sign with it. If the tag is lost, or this iPhone is lost or erased, whatever this wallet holds is gone. A new iPhone can't sign for it either, even one restored from this iPhone's backup or set up from it with Quick Start. Keep small amounts here, or choose a seed phrase."
             )
+            Toggle(isOn: $model.acknowledgesNoBackup) {
+                Text("I understand this wallet has no backup")
+                    .toluFont(13, weight: .medium)
+                    .foregroundStyle(Tolu.Palette.text)
+            }
+            .tint(accent)
+            .padding(.horizontal, 4)
         case .seedPhrase:
             NoticeCard(
                 systemImage: "pencil.and.list.clipboard",
